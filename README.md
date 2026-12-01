@@ -1,6 +1,6 @@
 # Entity Matching at Scale: Retrieval and Reranking
 
-A retrieval and ranking pipeline that links millions of noisy business records to the reference entity they belong to. Built as a team entry for the **Amazon ML Challenge 2026** (Business Entity Resolution), where it reached a **macro F0.5 of 0.983** on the public leaderboard.
+A retrieval and ranking pipeline that links millions of noisy business records to the reference entity they belong to. Built as a team entry for the **Amazon ML Challenge 2026** (Business Entity Resolution), where it reached a **macro F0.5 of 0.975** on the public leaderboard.
 
 > This repository is a technical write-up of the solution: architecture, validation design, measured results and lessons. The competition data belongs to the organisers and is not included, and the original source code was not preserved after the contest.
 
@@ -35,8 +35,7 @@ Each reference record (S1) is a deduplicated business. Two other sources (S2, S3
 | v4 | TF-IDF retrieval + LightGBM pair scorer + owner gate | 0.961 |
 | v5 | + France over-matching correction | 0.964 |
 | v6 | + fine-tuned BGE reranker on uncertain pairs, fused with LightGBM | 0.974 |
-| v6b | + second reranker trained on hard negatives, France routed through India models | 0.975 |
-| **Final** | further upstream changes on the last day of the contest | **0.983** |
+| **v6b** | + second reranker trained on hard negatives, France routed through India models | **0.975** |
 
 Validation (cross-fitted halves, v6b): US 0.990, India 0.982.
 
